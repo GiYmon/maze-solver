@@ -10,7 +10,7 @@ class Maze:
             num_cols: int,
             cell_size_x: int,
             cell_size_y: int,
-            win: Window,
+            win: Window|None = None,
         ):
         self.__cells: list[list[Cell]] = []
         self.__x1 = x1
@@ -38,9 +38,6 @@ class Maze:
                 self.__draw_cell(col, row)
 
     def __draw_cell(self, col: int, row: int):
-        if not self.__win:
-            return
-        
         x1 = self.__x1 + col * self.__cell_size_x
         y1 = self.__y1 + row * self.__cell_size_y
         x2 = x1 + self.__cell_size_x
