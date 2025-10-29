@@ -1,6 +1,7 @@
 from graphics import Window
 from maze import Maze
 import sys
+import time
         
 
 def main():
@@ -14,14 +15,18 @@ def main():
     win = Window(screen_x, screen_y)
 
     sys.setrecursionlimit(10000)
-    maze = Maze(margin, margin, num_rows, num_cols, cell_size_x, cell_size_y, win)
+    maze = Maze(margin, margin, num_rows, num_cols, cell_size_x, cell_size_y, win, 0)
 
+    start_time = time.perf_counter()
     print("maze created")
-    is_solvable = maze.solve()
+    is_solvable = maze.solve_bfs()
     if not is_solvable:
         print("maze can not be solved!")
     else:
         print("maze solved!")
+    
+    solve_time = time.perf_counter() - start_time
+    print(f"solve time: {solve_time} seconds")
 
     win.wait_for_close()
 
