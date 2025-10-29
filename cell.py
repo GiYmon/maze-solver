@@ -5,15 +5,17 @@ from point import Point
 
 class Cell:
     def __init__(self, window: Window|None = None):
-        self.__win = window
         self.has_left_wall = True
         self.has_right_wall = True
         self.has_top_wall = True
         self.has_bottom_wall = True
+        self.visited = False
+        self.__win = window
         self.__x1 = -1
         self.__x2 = -1
         self.__y1 = -1
         self.__y2 = -1
+        
 
     def midpoint(self) -> Point:
         mid_x = abs(self.__x1 + self.__x2) // 2
